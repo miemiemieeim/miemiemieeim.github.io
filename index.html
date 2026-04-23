@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电磁铁磁性强弱探究</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>电磁铁磁性强弱探究</h1>
+            <p>六年级科学 - 能量单元</p>
+        </header>
+        
+        <main>
+            <div class="task-guide">
+                <h2>探究任务</h2>
+                <div class="task-steps" id="task-steps">
+                    <div class="step active" data-step="1">
+                        <h3>步骤 1：固定线圈匝数，改变电流</h3>
+                        <p>保持线圈匝数不变，调节电流大小，观察电磁铁磁性强弱的变化</p>
+                    </div>
+                    <div class="step" data-step="2">
+                        <h3>步骤 2：固定电流，改变线圈匝数</h3>
+                        <p>保持电流大小不变，调节线圈匝数，观察电磁铁磁性强弱的变化</p>
+                    </div>
+                    <div class="step" data-step="3">
+                        <h3>步骤 3：总结规律</h3>
+                        <p>分析实验数据，总结电磁铁磁性强弱与电流大小、线圈匝数的关系</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="experiment-area">
+                <div class="circuit-building">
+                    <h2>虚拟电路搭建</h2>
+                    <div class="components">
+                        <h3>电路元件</h3>
+                        <div class="component-list">
+                            <div class="component" draggable="true" data-type="battery">
+                                <div class="component-icon">🔋</div>
+                                <span>电源</span>
+                            </div>
+                            <div class="component" draggable="true" data-type="switch">
+                                <div class="component-icon">⚡</div>
+                                <span>开关</span>
+                            </div>
+                            <div class="component" draggable="true" data-type="resistor">
+                                <div class="component-icon">📏</div>
+                                <span>滑动变阻器</span>
+                            </div>
+                            <div class="component" draggable="true" data-type="electromagnet">
+                                <div class="component-icon">🧲</div>
+                                <span>电磁铁</span>
+                            </div>
+                            <div class="component" draggable="true" data-type="wire">
+                                <div class="component-icon">🔌</div>
+                                <span>导线</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="circuit-board" id="circuit-board">
+                        <h3>电路板</h3>
+                        <div class="board-content">
+                            <div class="grid"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="parameter-control">
+                    <h2>参数调整</h2>
+                    <div class="control-group">
+                        <label for="current-control">电流大小：<span id="current-value">1.0</span> A</label>
+                        <input type="range" id="current-control" min="0" max="2" step="0.1" value="1.0">
+                        <input type="number" id="current-input" min="0" max="2" step="0.1" value="1.0">
+                    </div>
+                    <div class="control-group">
+                        <label for="coil-control">线圈匝数：<span id="coil-value">50</span> 匝</label>
+                        <input type="range" id="coil-control" min="10" max="100" step="10" value="50">
+                        <input type="number" id="coil-input" min="10" max="100" step="10" value="50">
+                    </div>
+                    <div class="control-group">
+                        <label>铁芯：</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="core-toggle" checked>
+                            <label for="core-toggle"></label>
+                        </div>
+                        <span id="core-status">有铁芯</span>
+                    </div>
+                    <button id="start-experiment">开始实验</button>
+                </div>
+                
+                <div class="magnetic-strength">
+                    <h2>磁性强弱</h2>
+                    <div class="experiment-result">
+                        <div class="electromagnet-display" id="electromagnet-display">
+                            <div class="coil"></div>
+                            <div class="core"></div>
+                            <div class="nails" id="nails-container"></div>
+                        </div>
+                        <div class="strength-meter">
+                            <div class="meter-label">磁性强度</div>
+                            <div class="meter-bar">
+                                <div class="meter-fill" id="meter-fill"></div>
+                            </div>
+                            <div class="strength-value" id="strength-value">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="data-analysis">
+                <h2>数据记录与分析</h2>
+                <div class="data-table">
+                    <table id="data-table">
+                        <thead>
+                            <tr>
+                                <th>实验次数</th>
+                                <th>电流 (A)</th>
+                                <th>线圈匝数</th>
+                                <th>铁芯</th>
+                                <th>磁性强度</th>
+                                <th>吸起铁钉数</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-body">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="chart-container">
+                    <canvas id="data-chart"></canvas>
+                </div>
+                <div class="data-controls">
+                    <button id="save-data">保存数据</button>
+                    <button id="clear-data">清空数据</button>
+                    <button id="compare-data">对比分析</button>
+                </div>
+            </div>
+            
+            <div class="principle-explanation">
+                <h2>工作原理</h2>
+                <div class="principle-content">
+                    <div class="principle-item">
+                        <h3>电流与磁场</h3>
+                        <div class="animation-container" id="current-field-animation">
+                            <div class="animation-content">
+                                <div class="wire"></div>
+                                <div class="magnetic-field"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="principle-item">
+                        <h3>磁化原理</h3>
+                        <div class="animation-container" id="magnetization-animation">
+                            <div class="animation-content">
+                                <div class="particles"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="show-principle-detail">详细原理</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2026 电磁铁磁性强弱探究 - 小学科学教育</p>
+        </footer>
+    </div>
+    
+    <div class="modal" id="principle-modal">
+        <div class="modal-content">
+            <h3>电磁铁工作原理</h3>
+            <div class="modal-body">
+                <p>电磁铁是利用电流产生磁场的装置。当电流通过线圈时，会在线圈周围产生磁场。</p>
+                <p>影响电磁铁磁性强弱的因素：</p>
+                <ul>
+                    <li>电流大小：电流越大，磁性越强</li>
+                    <li>线圈匝数：匝数越多，磁性越强</li>
+                    <li>铁芯：有铁芯时磁性更强</li>
+                </ul>
+                <p>工作原理：电流通过线圈时，线圈内部的铁芯被磁化，产生强磁场。电流方向改变时，磁场方向也会改变。</p>
+            </div>
+            <button id="close-principle-modal">关闭</button>
+        </div>
+    </div>
+    
+    <div class="modal" id="error-modal">
+        <div class="modal-content">
+            <h3>电路连接错误</h3>
+            <p id="error-message">请正确连接电路元件</p>
+            <button id="close-error-modal">确定</button>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
